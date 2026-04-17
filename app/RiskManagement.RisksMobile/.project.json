@@ -1,0 +1,50 @@
+{
+	"Credential": "cf",
+	"Template": {
+		"Id": "@ext-mdkvsc-npm-dev/generator-mdk",
+		"Name": "CRUD",
+		"Version": "0.0.1"
+	},
+	"CF": {
+		"Target": "https://api.cf.us10-001.hana.ondemand.com",
+		"Organization": "bb2a2c3b-2b88-4881-8212-11c94335fb2e",
+		"Space": "8f7bf54e-8193-4675-b83d-03ff03c80dee"
+	},
+	"MobileService": {
+		"Type": "standard",
+		"AdminAPI": "https://mobile-service-cockpit-api.cfapps.us10.hana.ondemand.com/cockpit/v1/org/bb2a2c3b-2b88-4881-8212-11c94335fb2e/space/8f7bf54e-8193-4675-b83d-03ff03c80dee",
+		"AppId": "lcap.RiskManagement.RiskManagement.RisksMobile",
+		"Destination": [
+			"RiskManagementMobileService"
+		],
+		"Create": true,
+		"DestinationName": "RiskManagementMobileService",
+		"DestinationUrl": "https://bcd10230trial-trail-2-ugzyjjxk-dev-riskmanagement-srv.cfapps.us10-001.hana.ondemand.com/service/RiskManagementMobileService",
+		"Uaa": "RiskManagement-uaa"
+	},
+	"Onboarding": {
+		"Schema": "sapmobilesvcs",
+		"TimeZone": "UTC",
+		"URL": "sapmobilesvcs://?AppId=lcap.RiskManagement.RiskManagement.RisksMobile&ClientId=70b3ed52-cf1c-4f3b-8558-c9228c7047c8&ServerUrl=https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com&SapCloudPlatformEndpoint=https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com&AuthorizationEndpointUrl=https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com/oauth2/api/v1/authorize&RedirectUrl=https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com&TokenUrl=https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com/oauth2/api/v1/token&multiUser=false"
+	},
+	"LCAP": {
+		"FullName": "RiskManagement.RisksMobile",
+		"Service": [
+			{
+				"mdk": "RiskManagement.RisksMobile/Services/RiskManagementMobileService.service",
+				"cap": {
+					"name": "RiskManagementMobileService",
+					"sourcePath": "srv/service1.cds",
+					"path": "/service/RiskManagementMobileService/",
+					"entryPath": "/service/RiskManagementMobileService",
+					"destination": "RiskManagement-app-srv",
+					"value": "0"
+				}
+			}
+		],
+		"sourceTemplate": {
+			"id": "html5moduletemplates.basicSAPUI5ApplicationProjectModule",
+			"version": "1.40.12"
+		}
+	}
+}

@@ -2,6 +2,8 @@ using { apihub_sandbox } from './external/apihub_sandbox.cds';
 
 using { RiskManagement as my } from '../db/schema.cds';
 
+using { Common } from '@sap/cds/common';
+
 @path : '/service/RiskManagementService'
 service RiskManagementService
 {

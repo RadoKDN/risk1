@@ -40,5 +40,12 @@
     }
   ],
   "xsappname": "RiskManagement",
-  "tenant-mode": "dedicated"
+  "tenant-mode": "dedicated",
+  "oauth2-configuration": {
+    "redirect-uris": [
+      "https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com",
+      "https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com/",
+      "https://trail-2-ugzyjjxk-dev-lcap-riskmanagement-riskmanagemen-kbspqeeq.cfapps.us10-001.hana.ondemand.com/**"
+    ]
+  }
 }

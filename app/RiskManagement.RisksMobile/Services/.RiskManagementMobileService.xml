@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="4.0" xmlns:edmx="http://docs.oasis-open.org/odata/ns/edmx">
+    <edmx:Reference Uri="https://sap.github.io/odata-vocabularies/vocabularies/Common.xml">
+        <edmx:Include Alias="Common" Namespace="com.sap.vocabularies.Common.v1"/>
+    </edmx:Reference>
+    <edmx:Reference Uri="https://oasis-tcs.github.io/odata-vocabularies/vocabularies/Org.OData.Core.V1.xml">
+        <edmx:Include Alias="Core" Namespace="Org.OData.Core.V1"/>
+    </edmx:Reference>
+    <edmx:DataServices>
+        <Schema Namespace="RiskManagementMobileService" xmlns="http://docs.oasis-open.org/odata/ns/edm">
+            <Annotation Term="Core.Links">
+                <Collection>
+                    <Record>
+                        <PropertyValue Property="rel" String="author"/>
+                        <PropertyValue Property="href" String="https://cap.cloud.sap"/>
+                    </Record>
+                </Collection>
+            </Annotation>
+            <EntityContainer Name="EntityContainer">
+                <EntitySet Name="Risks" EntityType="RiskManagementMobileService.Risks">
+                    <NavigationPropertyBinding Path="miti" Target="Mitigations"/>
+                    <NavigationPropertyBinding Path="supplier" Target="A_BusinessPartner"/>
+                </EntitySet>
+                <EntitySet Name="Mitigations" EntityType="RiskManagementMobileService.Mitigations">
+                    <NavigationPropertyBinding Path="risks" Target="Risks"/>
+                </EntitySet>
+                <EntitySet Name="A_BusinessPartner" EntityType="RiskManagementMobileService.A_BusinessPartner"/>
+            </EntityContainer>
+            <EntityType Name="Risks">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="title" Type="Edm.String" MaxLength="100"/>
+                <Property Name="prio" Type="Edm.String" MaxLength="5"/>
+                <Property Name="descr" Type="Edm.String" MaxLength="100"/>
+                <Property Name="impact" Type="Edm.Int32"/>
+                <Property Name="criticality" Type="Edm.Int32"/>
+                <NavigationProperty Name="miti" Type="RiskManagementMobileService.Mitigations" Partner="risks">
+                    <ReferentialConstraint Property="miti_ID" ReferencedProperty="ID"/>
+                </NavigationProperty>
+                <Property Name="miti_ID" Type="Edm.Guid"/>
+                <NavigationProperty Name="supplier" Type="RiskManagementMobileService.A_BusinessPartner">
+                    <ReferentialConstraint Property="supplier_BusinessPartner" ReferencedProperty="BusinessPartner"/>
+                </NavigationProperty>
+                <Property Name="supplier_BusinessPartner" Type="Edm.String" MaxLength="10"/>
+            </EntityType>
+            <EntityType Name="Mitigations">
+                <Key>
+                    <PropertyRef Name="ID"/>
+                </Key>
+                <Property Name="ID" Type="Edm.Guid" Nullable="false"/>
+                <Property Name="createdAt" Type="Edm.String" MaxLength="100"/>
+                <Property Name="createdBy" Type="Edm.String" MaxLength="100"/>
+                <Property Name="description" Type="Edm.String" MaxLength="100"/>
+                <Property Name="owner" Type="Edm.String" MaxLength="100"/>
+                <Property Name="timeline" Type="Edm.String" MaxLength="100"/>
+                <NavigationProperty Name="risks" Type="Collection(RiskManagementMobileService.Risks)" Partner="miti"/>
+            </EntityType>
+            <EntityType Name="A_BusinessPartner">
+                <Key>
+                    <PropertyRef Name="BusinessPartner"/>
+                </Key>
+                <Property Name="BusinessPartner" Type="Edm.String" MaxLength="10" Nullable="false"/>
+                <Property Name="Customer" Type="Edm.String" MaxLength="10"/>
+                <Property Name="Supplier" Type="Edm.String" MaxLength="10"/>
+                <Property Name="BusinessPartnerCategory" Type="Edm.String" MaxLength="1"/>
+                <Property Name="BusinessPartnerFullName" Type="Edm.String" MaxLength="81"/>
+                <Property Name="BusinessPartnerIsBlocked" Type="Edm.Boolean"/>
+            </EntityType>
+            <Annotations Target="RiskManagementMobileService.Risks/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+            <Annotations Target="RiskManagementMobileService.Mitigations/ID">
+                <Annotation Term="Core.ComputedDefaultValue" Bool="true"/>
+            </Annotations>
+        </Schema>
+    </edmx:DataServices>
+</edmx:Edmx>
